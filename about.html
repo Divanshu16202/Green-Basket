@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — GreenBasket</title>
+  <style>
+    :root{
+      --green:#16a34a; --muted:#6b7280; --bg:#f7faf7; --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 28px rgba(2,6,23,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--bg); color:#071133; -webkit-font-smoothing:antialiased;}
+    a{color:var(--green); text-decoration:none}
+    .wrap{max-width:1150px; margin:32px auto; padding:0 18px}
+    /* header */
+    header.site{display:flex; align-items:center; gap:18px; background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85)); padding:12px; border-radius:12px; box-shadow:var(--shadow); position:sticky; top:12px; z-index:60}
+    .logo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954); display:flex;align-items:center;justify-content:center;color:white;font-weight:800; font-size:18px}
+    nav{margin-left:auto; display:flex; gap:12px; align-items:center}
+    nav a.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent}
+    nav a.ghost{background:transparent; border-color:#eef2f1}
+    nav a.cta{background:var(--green); color:#fff}
+    /* hero banner */
+    .hero-banner{display:flex;gap:24px;align-items:center;margin-top:22px;padding:28px;background:linear-gradient(90deg, rgba(22,163,74,0.08), rgba(249,250,251,0.04));border-radius:12px;box-shadow:var(--shadow)}
+    .hero-banner h1{margin:0;font-size:32px;color:var(--green)}
+    .hero-banner p{color:var(--muted);margin-top:8px;max-width:600px}
+    /* cards and sections */
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);margin-top:20px}
+    .card h2{color:var(--green);margin:0 0 12px 0}
+    /* highlights grid */
+    .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+    .highlight{background:linear-gradient(135deg, rgba(22,163,74,0.06), rgba(34,197,94,0.04));padding:16px;border-radius:10px;border-left:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+    .highlight strong{color:var(--green);font-size:18px}
+    .highlight p{margin:0;color:var(--muted);font-size:13px}
+    /* team enhanced */
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}
+    .member{background:#fff;padding:16px;border-radius:10px;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;gap:8px}
+    .member .avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954);margin:0 auto;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:24px}
+    .member .name{font-weight:700;color:#071133}
+    .member .role{color:var(--green);font-size:13px;font-weight:600}
+    .member .bio{color:var(--muted);font-size:13px;margin-top:6px}
+    /* stats */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+    .stat{background:linear-gradient(135deg, rgba(22,163,74,0.08), rgba(34,197,94,0.06));padding:14px;border-radius:10px;text-align:center}
+    .stat .number{font-size:24px;font-weight:800;color:var(--green)}
+    .stat .label{color:var(--muted);font-size:13px;margin-top:4px}
+    /* footer */
+    footer{margin-top:28px;padding:18px;background:#fff;border-radius:12px}
+    /* responsive */
+    @media(max-width:900px){ header.site{flex-direction:column;align-items:flex-start} nav{display:none} .hero-banner{flex-direction:column;gap:16px} .wrap{margin:16px auto} }
+  </style>
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div class="logo"><img src="assets/logo.svg" alt="GreenBasket logo" style="width:56px;height:56px;border-radius:12px;display:block;" /></div>
+        <div>
+          <div style="font-weight:800">GreenBasket</div>
+          <div style="font-size:12px; color:var(--muted)">Fresh • Local • Organic</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="about.html">About</a>
+        <a class="btn" href="contact.html">Contact</a>
+        <a class="btn cta" href="shop.html">Shop Now</a>
+        <a class="btn ghost" href="cart.html" id="navCart">Cart (<span id="navCartCount">0</span>)</a>
+        
+      </nav>
+    </header>
+
+    <section class="hero-banner">
+      <div>
+        <h1>About GreenBasket</h1>
+        <p>We believe fresh, nutritious food should be accessible to everyone. GreenBasket connects families directly with local farmers, cutting out middlemen and supporting sustainable agriculture.</p>
+      </div>
+    </section>
+
+    <main>
+      <div class="card">
+        <h2>Our Story</h2>
+        <p style="color:var(--muted)">GreenBasket began as a neighborhood farmers' initiative — connecting families with local growers to provide fresh, chemical-free produce. Founded in 2025, we've grown to serve thousands of households while supporting over 50 farming families.</p>
+
+        <h3 style="margin-top:24px; color:var(--green)">Our Mission</h3>
+        <p style="color:var(--muted)">To make fresh and nutritious food accessible and affordable; to maintain a transparent supply chain and build trust between consumers and farmers.</p>
+
+        <h3 style="margin-top:24px; color:var(--green)">Our Values</h3>
+        <div class="highlights">
+          <div class="highlight">
+            <strong>🌱 Sustainability</strong>
+            <p>Promoting eco-friendly farming practices and minimal-waste operations.</p>
+          </div>
+          <div class="highlight">
+            <strong>🤝 Trust</strong>
+            <p>Direct relationships between farmers and customers — no hidden supply chains.</p>
+          </div>
+          <div class="highlight">
+            <strong>💚 Community</strong>
+            <p>Supporting small growers and strengthening local food systems.</p>
+          </div>
+          <div class="highlight">
+            <strong>🥗 Health</strong>
+            <p>Fresh, nutrient-dense produce harvested at peak ripeness.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px; color:var(--green)">How We Work</h3>
+        <ol style="color:var(--muted); line-height:1.8">
+          <li>Partner with trusted local farmers using sustainable practices</li>
+          <li>Harvest produce daily, at peak freshness using minimal chemical inputs</li>
+          <li>Sort and pack in our hygienic facility with eco-friendly materials</li>
+          <li>Deliver fresh to your doorstep — same-day in select areas</li>
+          <li>Maintain transparent feedback and traceability for every product</li>
+        </ol>
+
+        <h3 style="margin-top:24px; color:var(--green)">Our Impact</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="number">50+</div>
+            <div class="label">Farming families supported</div>
+          </div>
+          <div class="stat">
+            <div class="number">3,000+</div>
+            <div class="label">Active customers</div>
+          </div>
+          <div class="stat">
+            <div class="number">2,500 km</div>
+            <div class="label">Food miles saved monthly</div>
+          </div>
+          <div class="stat">
+            <div class="number">98%</div>
+            <div class="label">Organic or minimal-input</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px; color:var(--green)">Meet the Team</h3>
+        <div class="team">
+          <div class="member">
+            <div class="avatar">SK</div>
+            <div class="name">Sattik Kunkri</div>
+            <div class="role">Head and Founder</div>
+            <div class="bio">Sattik is founder and head and handles the whole profits and loss charts. 10+ years Experience.</div>
+          </div>
+          <div class="member">
+            <div class="avatar">AT</div>
+            <div class="name">Ayan Thakur</div>
+            <div class="role">Operator</div>
+            <div class="bio">Ayan leads harvest, packing, and quality assurance. 2+ years Experience.</div>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo">GB</div>
+            <div><strong>GreenBasket</strong><div style="color:var(--muted);font-size:13px">Fresh • Local • Organic</div></div>
+          </div>
+          <p class="desc">Connecting families with local growers to provide fresh, chemical-free produce.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:hello@greenbasket.example">hello@greenbasket.example</a></p>
+          <p style="color:var(--muted);font-size:13px">© 2025 GreenBasket</p>
+        </div>
+
+        <div class="footer-news">
+          <h4>Newsletter</h4>
+          <p class="muted">Subscribe for farm updates</p>
+          <form onsubmit="event.preventDefault(); alert('Subscribed');">
+            <input type="email" placeholder="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2025 GreenBasket — All rights reserved.</small>
+        <small style="color:var(--muted)">hello@greenbasket.example</small>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

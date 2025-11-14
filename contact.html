@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — GreenBasket</title>
+  <style>
+    :root{
+      --green:#16a34a; --muted:#6b7280; --bg:#f7faf7; --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 28px rgba(2,6,23,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--bg); color:#071133; -webkit-font-smoothing:antialiased;}
+    a{color:var(--green); text-decoration:none}
+    .wrap{max-width:1150px; margin:32px auto; padding:0 18px}
+    /* header */
+    header.site{display:flex; align-items:center; gap:18px; background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85)); padding:12px; border-radius:12px; box-shadow:var(--shadow); position:sticky; top:12px; z-index:60}
+    .logo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954); display:flex;align-items:center;justify-content:center;color:white;font-weight:800; font-size:18px}
+    nav{margin-left:auto; display:flex; gap:12px; align-items:center}
+    nav a.btn{padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--green);text-decoration:none}
+    nav a.ghost{background:transparent; border:none;color:var(--green);text-decoration:none}
+    nav a.cta{background:var(--green); color:#fff;text-decoration:none}
+    /* hero banner */
+    .hero-banner{display:flex;gap:24px;align-items:center;margin-top:22px;padding:28px;background:linear-gradient(90deg, rgba(22,163,74,0.08), rgba(249,250,251,0.04));border-radius:12px;box-shadow:var(--shadow)}
+    .hero-banner h1{margin:0;font-size:32px;color:var(--green)}
+    .hero-banner p{color:var(--muted);margin-top:8px;max-width:600px}
+    /* cards and sections */
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);margin-top:20px}
+    .card h2{color:var(--green);margin:0 0 12px 0}
+    /* contact form */
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    input, textarea, select{padding:12px;border-radius:8px;border:1px solid #e6e7eb;font-family:inherit;width:100%}
+    input:focus, textarea:focus, select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,0.1)}
+    textarea{grid-column:1/-1;min-height:140px;resize:vertical}
+    .form-full{grid-column:1/-1}
+    .btn-submit{background:var(--green);color:#fff;border:none;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:600;transition:background 0.3s}
+    .btn-submit:hover{background:#15963f}
+    /* info grid */
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+    .info-card{background:linear-gradient(135deg, rgba(22,163,74,0.06), rgba(34,197,94,0.04));padding:16px;border-radius:10px;border-left:4px solid var(--green);display:flex;flex-direction:column;gap:8px}
+    .info-card strong{color:var(--green)}
+    .info-card p{margin:0;color:var(--muted);font-size:14px}
+    /* team contacts */
+    .team-contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+    .team-member{background:#fff;padding:14px;border-radius:10px;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+    .team-member .avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    .team-member .name{font-weight:700}
+    .team-member .role{color:var(--green);font-size:13px}
+    .team-member .email{color:var(--muted);font-size:12px}
+    /* FAQ */
+    .faq-item{margin-top:12px}
+    .faq-summary{cursor:pointer;padding:12px;background:linear-gradient(90deg, rgba(22,163,74,0.04), transparent);border-radius:8px;font-weight:600;user-select:none}
+    .faq-summary:hover{background:linear-gradient(90deg, rgba(22,163,74,0.08), transparent)}
+    .faq-content{padding:12px 12px 0;color:var(--muted);line-height:1.6}
+    /* status message */
+    .message{padding:12px;border-radius:8px;margin-bottom:14px;font-weight:600}
+    .message.success{background:#dcfce7;color:#166534;border:1px solid #86efac}
+    .message.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+    /* modal popup */
+    .modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.4);align-items:center;justify-content:center}
+    .modal.show{display:flex}
+    .modal-content{background:#fff;padding:32px;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,0.15);max-width:420px;text-align:center;animation:slideIn 0.3s ease}
+    @keyframes slideIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-content h2{color:var(--green);margin:0 0 8px 0;font-size:24px}
+    .modal-content p{color:var(--muted);margin:8px 0 20px 0;line-height:1.6}
+    .modal-content .modal-icon{font-size:48px;margin-bottom:16px}
+    .modal-close-btn{background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;transition:background 0.3s}
+    .modal-close-btn:hover{background:#15963f}
+    /* footer */
+    footer{margin-top:28px;padding:18px;background:#fff;border-radius:12px}
+    /* responsive */
+    @media(max-width:900px){ header.site{flex-direction:column;align-items:flex-start} nav{display:none} .hero-banner{flex-direction:column;gap:16px} .contact-form{grid-template-columns:1fr} .wrap{margin:16px auto} }
+    .toast-popup{
+  position:fixed;
+  left:50%;
+  bottom:-60px;
+  transform:translateX(-50%);
+  background:#16a34a;
+  color:#fff;
+  padding:12px 18px;
+  font-weight:700;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+  opacity:0;
+  transition:all 0.4s ease;
+  z-index:99999;
+}
+
+.toast-popup.show{
+  bottom:40px;
+  opacity:1;
+}
+
+  </style>
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div class="logo"><img src="assets/logo.svg" alt="GreenBasket logo" style="width:56px;height:56px;border-radius:12px;display:block;" /></div>
+        <div>
+          <div style="font-weight:800">GreenBasket</div>
+          <div style="font-size:12px; color:var(--muted)">Fresh • Local • Organic</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="about.html">About</a>
+        <a class="btn" href="contact.html">Contact</a>
+        <a class="btn cta" href="shop.html">Shop Now</a>
+        <a class="btn ghost" href="cart.html" id="navCart">Cart (<span id="navCartCount">0</span>)</a>
+        
+      </nav>
+    </header>
+
+    <section class="hero-banner">
+      <div>
+        <h1>Get in Touch</h1>
+        <p>Questions about our produce, partnership inquiries, or feedback? We'd love to hear from you. Our team typically responds within 24 hours.</p>
+      </div>
+    </section>
+
+    <main>
+      <div class="card">
+        <h2>Quick Response Channels</h2>
+        <p style="color:var(--muted)">Questions, partnership requests or feedback — leave a message and we’ll reply within 24 hours.</p>
+
+        <form id="contactForm" class="contact-form" onsubmit="submitContact(event)">
+          <div>
+            <label style="display:block;margin-bottom:6px;font-weight:500;color:#1a1a1a">Your name</label>
+            <input name="name" placeholder="Full name" required style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px" />
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:6px;font-weight:500;color:#1a1a1a">Email</label>
+            <input name="email" placeholder="your.email@example.com" type="email" required style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px" />
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:6px;font-weight:500;color:#1a1a1a">Phone</label>
+            <input name="phone" placeholder="+91 XXXXX XXXXX" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px" />
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:6px;font-weight:500;color:#1a1a1a">Contact reason</label>
+            <select name="reason" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px">
+              <option>General inquiry</option>
+              <option>Vendor / Farmer partnership</option>
+              <option>Bulk order request</option>
+              <option>Feedback / Suggestion</option>
+            </select>
+          </div>
+          <div style="grid-column:1/-1">
+            <label style="display:block;margin-bottom:6px;font-weight:500;color:#1a1a1a">Message</label>
+            <textarea name="message" placeholder="Tell us more..." minlength="10" required style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;min-height:120px;font-family:inherit;resize:vertical"></textarea>
+          </div>
+          <div style="grid-column:1/-1">
+            <button type="submit" class="send-btn-unique">📩 Send Message</button>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Info Channels Grid -->
+      <section style="margin-top:40px">
+        <h3 style="margin-bottom:20px">Quick Response Channels</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%">
+          <div class="info-card">
+            <div style="font-size:28px;margin-bottom:8px">📧</div>
+            <h4 style="margin:0 0 8px 0;font-size:15px">Email</h4>
+            <p style="margin:0;color:var(--muted);font-size:13px">support@greenbasket.example</p>
+            <p style="margin:4px 0 0 0;color:var(--muted);font-size:12px">Reply within 24 hours</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size:28px;margin-bottom:8px">📞</div>
+            <h4 style="margin:0 0 8px 0;font-size:15px">Phone</h4>
+            <p style="margin:0;color:var(--muted);font-size:13px">+91 98765 43210</p>
+            <p style="margin:4px 0 0 0;color:var(--muted);font-size:12px">Mon–Sat, 8AM–8PM</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size:28px;margin-bottom:8px">📍</div>
+            <h4 style="margin:0 0 8px 0;font-size:15px">Address</h4>
+            <p style="margin:0;color:var(--muted);font-size:13px">Hoshiarpur, Punjab</p>
+            <p style="margin:4px 0 0 0;color:var(--muted);font-size:12px">HQ Location</p>
+          </div>
+          <div class="info-card">
+            <div style="font-size:28px;margin-bottom:8px">💬</div>
+            <h4 style="margin:0 0 8px 0;font-size:15px">Live Chat</h4>
+            <p style="margin:0;color:var(--muted);font-size:13px">Available on website</p>
+            <p style="margin:4px 0 0 0;color:var(--muted);font-size:12px">Real-time support</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Contacts -->
+      <section style="margin-top:40px">
+        <h3 style="margin-bottom:20px">Our team</h3>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:14px">Reach out to the right person for your needs.</p>
+        <div class="team-contacts">
+          <div class="team-member">
+            <div class="avatar">SK</div>
+            <h4 style="margin:12px 0 4px 0;color:#1a1a1a;font-size:15px">Sattik Kunkri</h4>
+            <p style="margin:0;font-size:13px;color:var(--green);font-weight:500">Head and Founder</p>
+            <p style="margin:8px 0 0 0;font-size:12px;color:var(--muted)">Oversee daily operations</p>
+            <p style="margin:8px 0 0 0;font-size:12px"><a href="mailto:ravi@greenbasket.example" style="color:var(--green);text-decoration:none">sattik@gmail.com</a></p>
+          </div>
+          <div class="team-member">
+            <div class="avatar">AS</div>
+            <h4 style="margin:12px 0 4px 0;color:#1a1a1a;font-size:15px">Ayan Thakur</h4>
+            <p style="margin:0;font-size:13px;color:var(--green);font-weight:500">Operator and Customer Support Lead</p>
+            <p style="margin:8px 0 0 0;font-size:12px;color:var(--muted)">Ensure customer satisfaction</p>
+            <p style="margin:8px 0 0 0;font-size:12px"><a href="mailto:anita@greenbasket.example" style="color:var(--green);text-decoration:none">ayanthakur@gmail.com</a></p>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section style="margin-top:40px;margin-bottom:40px">
+        <h3 style="margin-bottom:20px">Frequently asked questions</h3>
+        <div class="faq-section" style="display:grid;gap:12px">
+          <details class="faq-item">
+            <summary class="faq-summary">How long does delivery take?</summary>
+            <div class="faq-content">
+              <p>Standard delivery takes 2-3 business days across Punjab and neighboring regions. We ensure all produce is picked fresh and packed the day of order.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Are all products organic?</summary>
+            <div class="faq-content">
+              <p>Yes! All our produce comes from certified organic farmers. We work exclusively with growers who follow organic farming practices. Each farmer is personally verified by our team.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">What is your return/refund policy?</summary>
+            <div class="faq-content">
+              <p>We offer full refunds within 24 hours of delivery if you're not satisfied. Damaged produce is replaced at no extra cost. Simply email us with photos and we'll process it immediately.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can we place bulk orders?</summary>
+            <div class="faq-content">
+              <p>Absolutely! We serve corporate offices, restaurants, and retailers. Contact Suresh Malhotra (suresh@greenbasket.example) for bulk pricing and custom arrangements.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">How do you ensure freshness?</summary>
+            <div class="faq-content">
+              <p>All orders are harvested fresh and delivered within 48 hours. We use eco-friendly, breathable packaging that maintains freshness and reduces waste. Temperature-controlled logistics ensure optimal quality.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo">GB</div>
+            <div><strong>GreenBasket</strong><div style="color:var(--muted);font-size:13px">Fresh • Local • Organic</div></div>
+          </div>
+          <p class="desc">Connecting families with local growers to provide fresh, chemical-free produce.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@greenbasket.example">support@greenbasket.example</a></p>
+          <p>Phone: +91 98765 43210</p>
+          <p style="color:var(--muted);font-size:13px">Mon–Sat: 8:00–20:00 IST</p>
+        </div>
+
+        <div class="footer-news">
+          <h4>Newsletter</h4>
+          <p class="muted">Subscribe for updates & offers</p>
+          <form onsubmit="event.preventDefault(); showToast('Subscribed!');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2025 GreenBasket — All rights reserved.</small>
+        <small style="color:var(--muted)">Making fresh food accessible</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const LS_CONTACTS = 'gb_contacts_v1';
+    
+    function submitContact(e){
+      e.preventDefault();
+      const f = e.target;
+      const msgDiv = document.getElementById('formMessage');
+      
+      // Validate message length
+      if(f.message.value.trim().length < 10){
+        msgDiv.innerHTML = '<div class="message error">Message must be at least 10 characters.</div>';
+        return;
+      }
+      
+      const data = {
+        id: 'MSG' + Date.now(),
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim(),
+        reason: f.reason.value,
+        message: f.message.value.trim(),
+        date: new Date().toISOString()
+      };
+      
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_CONTACTS) || '[]');
+        arr.push(data);
+        localStorage.setItem(LS_CONTACTS, JSON.stringify(arr));
+        msgDiv.innerHTML = '';
+        f.reset();
+        showSuccessModal();
+      } catch(err){
+        msgDiv.innerHTML = '<div class="message error">Failed to send message. Please try again.</div>';
+      }
+    }
+    
+    function showSuccessModal(){
+      document.getElementById('successModal').classList.add('show');
+    }
+    
+    function closeModal(){
+      document.getElementById('successModal').classList.remove('show');
+    }
+    
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position = 'fixed';
+      t.style.bottom = '28px';
+      t.style.left = '50%';
+      t.style.transform = 'translateX(-50%)';
+      t.style.background = 'rgba(22,163,74,0.9)';
+      t.style.color = '#fff';
+      t.style.padding = '10px 14px';
+      t.style.borderRadius = '8px';
+      t.style.zIndex = '9999';
+      t.style.fontWeight = '600';
+      document.body.appendChild(t);
+      setTimeout(() => {
+        t.style.transition = 'opacity 0.3s';
+        t.style.opacity = '0';
+        setTimeout(() => t.remove(), 300);
+      }, 1400);
+    }
+  </script>
+
+  <!-- Success Modal Popup -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon">✅</div>
+      <h2>Message Sent!</h2>
+      <p>Thank you for reaching out. We've received your message and will get back to you within 24 hours.</p>
+      <button class="modal-close-btn" onclick="closeModal()">Got it</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GreenBasket — Shop</title>
+  <style>
+    :root{
+      --green:#16a34a; --muted:#6b7280; --bg:#f7faf7; --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 28px rgba(2,6,23,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--bg); color:#071133; -webkit-font-smoothing:antialiased;}
+    a{color:var(--green); text-decoration:none}
+    .wrap{max-width:1150px; margin:32px auto; padding:0 18px}
+    /* header - matching index.html */
+    header.site{display:flex; align-items:center; gap:18px; background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85)); padding:12px; border-radius:12px; box-shadow:var(--shadow); position:sticky; top:12px; z-index:60}
+    .logo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954); display:flex;align-items:center;justify-content:center;color:white;font-weight:800; font-size:18px}
+    nav{display:flex; gap:12px; align-items:center}
+    nav a.btn{padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--green);text-decoration:none}
+    nav a.ghost{background:transparent; border:none;color:var(--green);text-decoration:none}
+    nav a.cta{background:var(--green); color:#fff;text-decoration:none}
+    /* hero section */
+    .hero-banner{display:flex;gap:24px;align-items:center;margin-top:22px;padding:28px;background:linear-gradient(90deg, rgba(22,163,74,0.08), rgba(249,250,251,0.04));border-radius:12px;box-shadow:var(--shadow)}
+    .hero-banner h1{margin:0;font-size:32px;color:var(--green)}
+    .hero-banner p{color:var(--muted);margin-top:8px;max-width:600px}
+    /* controls section */
+    .controls{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap;background:#fff;padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    input.search{padding:10px;border-radius:10px;border:1px solid #e6e7eb;min-width:220px;transition:all 0.3s}
+    input.search:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,0.1)}
+    select{padding:10px;border-radius:8px;border:1px solid #e6e7eb;transition:all 0.3s}
+    select:focus{outline:none;border-color:var(--green)}
+    .btn-view{background:var(--green);color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s}
+    .btn-view:hover{background:#15963f;transform:translateY(-2px);box-shadow:0 4px 12px rgba(22,163,74,0.2)}
+    /* product grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+    .card{background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(2,6,23,0.04);display:flex;flex-direction:column;gap:8px;transition:all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);cursor:pointer;opacity:0;transform:translateY(20px)}
+    .card.visible{opacity:1;transform:translateY(0)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 16px 36px rgba(22,163,74,0.15)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;transition:transform 0.3s}
+    .card:hover img{transform:scale(1.05)}
+    .card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .card-title{font-weight:700;font-size:15px;flex:1}
+    .card-tag{background:rgba(22,163,74,0.1);color:var(--green);font-size:11px;padding:4px 8px;border-radius:6px;white-space:nowrap;font-weight:600}
+    .card-unit{color:var(--muted);font-size:12px}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+    .price{font-weight:800;font-size:16px;color:var(--green)}
+    .card .actions{margin-top:auto;display:flex;gap:8px}
+    .add{background:var(--green);color:white;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s;flex:1}
+    .add:hover{background:#15963f;transform:scale(1.02)}
+    .add:active{transform:scale(0.98)}
+    .outline{background:transparent;border:2px solid var(--green);color:var(--green);padding:6px 10px;border-radius:8px;cursor:pointer;transition:all 0.3s}
+    .outline:hover{background:rgba(22,163,74,0.1)}
+    /* empty state */
+    .empty-state{text-align:center;padding:40px;color:var(--muted)}
+    .empty-state img{opacity:0.5}
+    /* footer */
+    footer{margin-top:28px;padding:18px;background:#fff;border-radius:12px}
+    /* animations */
+    @keyframes slideIn{from{transform:translateX(-10px);opacity:0}to{transform:none;opacity:1}}
+    @keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+    .control-item{animation:slideIn 0.4s ease}
+    /* responsive */
+    @media(max-width:900px){
+      header.site{flex-direction:column;align-items:flex-start}
+      nav{display:none}
+      .hero-banner{flex-direction:column;gap:16px}
+      .controls{flex-direction:column;align-items:stretch}
+      input.search,.btn-view{width:100%}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+      .wrap{margin:16px auto}
+    }
+  </style>
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+  <div style="display:flex; gap:12px; align-items:center; flex:1">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="GreenBasket logo"
+           style="width:56px;height:56px;border-radius:12px;display:block;" />
+    </div>
+    <div>
+      <div style="font-weight:800">GreenBasket</div>
+      <div style="font-size:12px; color:var(--muted)">Fresh • Local • Organic</div>
+    </div>
+  </div>
+
+  <!-- RIGHT-ALIGNED NAVBAR -->
+  <nav style="margin-left:auto; display:flex; gap:12px; align-items:center;">
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="about.html">About</a>
+    <a class="btn" href="contact.html">Contact</a>
+    <a class="btn cta" href="shop.html">Shop Now</a>
+    <a class="btn ghost" href="cart.html" id="navCart">
+      Cart (<span id="navCartCount">0</span>)
+    </a>
+  </nav>
+</header>
+
+
+    <section class="hero-banner">
+      <div>
+        <h1>Fresh Vegetables Direct from Farms</h1>
+        <p>Handpicked, organic produce delivered to your doorstep. Support local farmers, eat better, live better.</p>
+      </div>
+    </section>
+
+    <main>
+      <section style="margin-top:18px">
+        <div class="controls">
+          <input class="search" id="searchQ" placeholder="Search products, e.g. Tomato" />
+          <select id="filterTag">
+            <option value="All">All categories</option>
+            <option>Leafy</option>
+            <option>Popular</option>
+            <option>Root</option>
+            <option>Spicy</option>
+            <option>Staple</option>
+          </select>
+          <button class="btn-view" onclick="location.href='cart.html'">View Cart</button>
+        </div>
+
+        <div class="grid" id="shopGrid"></div>
+        <div id="emptyState" class="empty-state" style="display:none">
+          <p>No products found. Try adjusting your filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo">GB</div>
+            <div><strong>GreenBasket</strong><div style="color:var(--muted);font-size:13px">Fresh • Local • Organic</div></div>
+          </div>
+          <p class="desc">Fresh produce, delivered to your neighborhood — seasonal, sustainable and affordable.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All products</a></li>
+            <li><a href="shop.html#vegetables">Vegetables</a></li>
+            <li><a href="shop.html#herbs">Herbs</a></li>
+            <li><a href="contact.html">Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:hello@greenbasket.example">hello@greenbasket.example</a></p>
+          <p>Phone: +91 98765 43210</p>
+        </div>
+
+        <div class="footer-news">
+          <h4>Offers</h4>
+          <p class="muted">Sign up for seasonal deals</p>
+          <form onsubmit="event.preventDefault(); alert('Subscribed');">
+            <input type="email" placeholder="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2025 GreenBasket — All rights reserved.</small>
+        <small style="color:var(--muted)">Sustainable • Local • Fresh</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // copy the same product list & cart code (shop-specific)
+    const PRODUCTS = [
+  {id:1,name:'Fresh Spinach',price:32,unit:'250g',img:'images/spinach.jpeg',tag:'Leafy',desc:'Freshly harvested spinach.'},
+  {id:2,name:'Tomato - Local',price:28,unit:'1kg',img:'images/tomato.jpeg',tag:'Popular',desc:'Juicy red tomatoes.'},
+  {id:3,name:'Potato',price:20,unit:'1kg',img:'images/pototo.jpeg',tag:'Staple',desc:'Earthy potatoes.'},
+  {id:4,name:'Carrot',price:40,unit:'500g',img:'images/carrot.jpeg',tag:'Root',desc:'Sweet carrots.'},
+  {id:5,name:'Green Chillies',price:50,unit:'250g',img:'images/chillies.jpeg',tag:'Spicy',desc:'Hot green chillies.'},
+  {id:6,name:'Coriander Leaves',price:15,unit:'100g',img:'images/corianderleaves.jpeg',tag:'Leafy',desc:'Aromatic coriander.'},
+  {id:7,name:'Cucumber',price:25,unit:'500g',img:'images/cucumber.jpg',tag:'Salad',desc:'Cool cucumbers.'},
+  {id:8,name:'Capsicum',price:60,unit:'500g',img:'images/capsicum.jpeg',tag:'Popular',desc:'Crunchy capsicum.'},
+  {id:9,name:'Onion - Red',price:22,unit:'1kg',img:'images/onion.jpeg',tag:'Staple',desc:'Sweet red onions.'},
+  {id:10,name:'Garlic',price:45,unit:'250g',img:'images/garlic.jpeg',tag:'Spicy',desc:'Pungent fresh garlic.'},
+  {id:11,name:'Broccoli',price:65,unit:'500g',img:'images/borocoli.jpeg',tag:'Leafy',desc:'Green broccoli florets.'},
+  {id:12,name:'Cauliflower',price:55,unit:'800g',img:'images/cauliflower.jpeg',tag:'Leafy',desc:'Fresh cauliflower.'},
+  {id:13,name:'Bell Pepper',price:48,unit:'250g',img:'images/bellpepper.jpeg',tag:'Popular',desc:'Colorful bell peppers.'},
+  {id:14,name:'Peas',price:38,unit:'400g',img:'images/pees.jpeg',tag:'Root',desc:'Tender green peas.'},
+  {id:15,name:'Beetroot',price:35,unit:'500g',img:'images/beetroot.jpeg',tag:'Root',desc:'Deep purple beetroot.'},
+  {id:16,name:'Radish',price:18,unit:'500g',img:'images/radisg.jpeg',tag:'Root',desc:'Crispy radish.'},
+  {id:17,name:'Cabbage',price:24,unit:'1kg',img:'images/cabbage.jpeg',tag:'Staple',desc:'Fresh green cabbage.'},
+  {id:18,name:'Lettuce',price:28,unit:'300g',img:'images/lettuce.jpeg',tag:'Leafy',desc:'Crispy lettuce leaves.'},
+  {id:19,name:'Mint Leaves',price:12,unit:'100g',img:'images/mint leaves.jpeg',tag:'Leafy',desc:'Fresh mint leaves.'},
+  {id:20,name:'Basil',price:14,unit:'50g',img:'images/basil.jpeg',tag:'Leafy',desc:'Aromatic basil.'},
+  {id:21,name:'Ginger',price:42,unit:'250g',img:'images/ginger.jpeg',tag:'Spicy',desc:'Fresh ginger root.'},
+  {id:22,name:'Corn',price:38,unit:'2 pcs',img:'images/corn.jpeg',tag:'Staple',desc:'Sweet corn on cob.'},
+  {id:23,name:'Green Beans',price:36,unit:'400g',img:'images/greenbeas.jpeg',tag:'Leafy',desc:'Tender green beans.'},
+  {id:24,name:'Zucchini',price:32,unit:'500g',img:'images/zucchini.jpeg',tag:'Salad',desc:'Soft zucchini.'},
+  {id:25,name:'Okra',price:30,unit:'300g',img:'images/okra.jpeg',tag:'Staple',desc:'Fresh okra pods.'}
+    ];
+
+    const LS_CART = 'gb_cart_v1';
+    function getCart(){ try { return JSON.parse(localStorage.getItem(LS_CART) || '[]'); } catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem(LS_CART, JSON.stringify(c)); renderNavCount(); }
+    function addToCart(id, qty=1){ const p = PRODUCTS.find(x=>x.id===id); if(!p) return; const cart=getCart(); const f = cart.find(x=>x.id===id); if(f) f.qty+=qty; else cart.push({...p, qty}); saveCart(cart); toast(p.name + ' added'); }
+    function toast(msg){ 
+      const el = document.createElement('div'); 
+      el.textContent = msg; 
+      el.style.position='fixed'; 
+      el.style.bottom='28px'; 
+      el.style.left='50%'; 
+      el.style.transform='translateX(-50%)'; 
+      el.style.background='rgba(22,163,74,0.92)'; 
+      el.style.color='white'; 
+      el.style.padding='12px 16px'; 
+      el.style.borderRadius='8px';
+      el.style.fontSize='14px';
+      el.style.fontWeight='600';
+      el.style.zIndex='9999';
+      el.style.boxShadow='0 8px 20px rgba(22,163,74,0.2)';
+      el.style.animation='slideUp 0.3s ease';
+      document.body.appendChild(el); 
+      setTimeout(()=>{ 
+        el.style.transition='opacity 0.3s';
+        el.style.opacity='0'; 
+        setTimeout(()=>el.remove(),300); 
+      },1500); 
+    }
+
+    function renderProducts(list){
+      const grid = document.getElementById('shopGrid');
+      const emptyState = document.getElementById('emptyState');
+      grid.innerHTML='';
+      if(list.length === 0){
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+      list.forEach((p, i)=>{
+        const card = document.createElement('div');
+        card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="card-header">
+            <div>
+              <div class="card-title">${p.name}</div>
+              <div class="card-unit">${p.unit}</div>
+            </div>
+            <span class="card-tag">${p.tag}</span>
+          </div>
+          <div style="color:var(--muted);font-size:13px;line-height:1.4">${p.desc}</div>
+          <div class="meta">
+            <span class="price">₹${p.price}</span>
+          </div>
+          <div class="actions" style="display:flex;gap:8px;margin-top:8px">
+            <button class="add" onclick="addToCart(${p.id})">➕ Add to Cart</button>
+            <button class="outline" onclick="location.href='#product-${p.id}'">View</button>
+          </div>
+        `;
+        grid.appendChild(card);
+        // Stagger animation for each card
+        setTimeout(()=>card.classList.add('visible'), 60 * i);
+      });
+    }
+
+    // search & filter
+    document.addEventListener('DOMContentLoaded', ()=>{
+      renderProducts(PRODUCTS);
+      document.getElementById('searchQ').addEventListener('input', (e)=>{
+        const q = e.target.value.trim().toLowerCase();
+        const tag = document.getElementById('filterTag').value;
+        const filtered = PRODUCTS.filter(p=>{
+          if(tag !== 'All' && p.tag !== tag) return false;
+          if(q && !(p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        renderProducts(filtered);
+      });
+      document.getElementById('filterTag').addEventListener('change', ()=>{
+        document.getElementById('searchQ').dispatchEvent(new Event('input'));
+      });
+      renderNavCount();
+    });
+
+    function renderNavCount(){ 
+      const c = getCart().reduce((s,i)=>s+i.qty,0); 
+      document.getElementById('navCartCount').textContent = c; 
+    }
+
+    window.addToCart = addToCart;
+  </script>
+</body>
+</html>

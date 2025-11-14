@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GreenBasket — Home</title>
+  <meta name="description" content="GreenBasket - Fresh vegetables delivered from local farms." />
+  <style>
+    :root{
+      --green:#16a34a; --muted:#6b7280; --bg:#f7faf7; --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 28px rgba(2,6,23,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--bg); color:#071133; -webkit-font-smoothing:antialiased;}
+    a{color:var(--green); text-decoration:none}
+    .wrap{max-width:1150px; margin:32px auto; padding:0 18px}
+    /* header */
+    header.site{display:flex; align-items:center; gap:18px; background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85)); padding:12px; border-radius:12px; box-shadow:var(--shadow); position:sticky; top:12px; z-index:60}
+    .logo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954); display:flex;align-items:center;justify-content:center;color:white;font-weight:800; font-size:18px}
+    nav{margin-left:auto; display:flex; gap:12px; align-items:center}
+    nav a.btn{padding:8px 12px;border-radius:8px;border:1px solid transparent}
+    nav a.ghost{background:transparent; border-color:#eef2f1}
+    nav a.cta{background:var(--green); color:#fff}
+    /* hero */
+    .hero{display:flex; gap:28px; align-items:center; margin-top:22px; padding:28px; background:linear-gradient(90deg, rgba(22,163,74,0.06), rgba(249,250,251,0.02)); border-radius:12px; box-shadow:var(--shadow)}
+    .hero-left{flex:1}
+    .hero h1{font-size:34px;margin:0; color:var(--green)}
+    .hero p{color:var(--muted); margin-top:10px}
+    .hero .actions{margin-top:14px; display:flex; gap:10px}
+    .btn-primary{background:var(--green); color:white; border:none; padding:12px 16px; border-radius:10px; cursor:pointer}
+    .btn-secondary{background:transparent; border:1px solid #e6e7eb; padding:10px 14px; border-radius:10px; cursor:pointer}
+    .hero-right{width:420px}
+    .hero-right img{width:100%; border-radius:12px; box-shadow:0 12px 34px rgba(16,185,129,0.08)}
+    /* features */
+    .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:20px}
+    .feature{background:#fff; padding:16px; border-radius:12px; box-shadow:var(--shadow); text-align:center}
+    /* products */
+    .section{margin-top:28px}
+    .section h2{color:var(--green); margin:0 0 12px 0}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px}
+    .card{background:var(--card); padding:12px; border-radius:12px; box-shadow:0 8px 22px rgba(2,6,23,0.04); display:flex; flex-direction:column; gap:8px; transform:translateY(10px); opacity:0; transition:all .5s ease}
+    .card.visible{transform:none; opacity:1}
+    .card img{width:100%; height:150px; object-fit:cover; border-radius:8px}
+    .meta{display:flex; justify-content:space-between; align-items:center}
+    .price{font-weight:800}
+    .card .actions{margin-top:auto; display:flex; gap:8px}
+    .add{background:var(--green); color:white; border:none; padding:8px 10px;border-radius:8px; cursor:pointer}
+    .outline{background:transparent; border:1px solid #e6e7eb; padding:8px 10px; border-radius:8px; cursor:pointer}
+    /* footer */
+    footer{margin-top:28px; padding:18px; background:#fff; border-radius:12px; box-shadow:var(--shadow)}
+    /* cart drawer */
+    .cart-floating{position:fixed; right:20px; bottom:20px; z-index:999; display:flex; gap:10px; align-items:center}
+    .cart-btn{background:var(--green); color:#fff; border:none; border-radius:12px; padding:12px 14px; box-shadow:0 10px 24px rgba(16,185,129,0.12); cursor:pointer}
+    .cart-bubble{background:#fff; padding:8px 10px; border-radius:12px; box-shadow:var(--shadow); color:var(--muted)}
+    /* animations */
+    @keyframes floatUp { from { transform: translateY(8px); opacity:0 } to { transform:none; opacity:1 } }
+    .reveal{opacity:0; transform:translateY(12px); transition:all .6s ease; }
+    .reveal.show{opacity:1; transform:none}
+    /* responsive */
+    @media(max-width:900px){ .hero{flex-direction:column} nav{display:none} .hero-right{width:100%} .wrap{margin:16px auto} }
+  /* farmers */
+  .farmers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+  .farmer{background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+  .farmer img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .farmer .name{font-weight:700}
+  .farmer .farm{color:var(--muted);font-size:13px}
+  /* testimonials */
+  .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .testimonial{background:linear-gradient(135deg, rgba(22,163,74,0.05), rgba(34,197,94,0.03));padding:18px;border-radius:10px;border-left:4px solid var(--green);display:flex;flex-direction:column;gap:10px}
+  .testimonial .stars{color:#fbbf24;font-size:14px;margin-bottom:4px}
+  .testimonial .text{color:var(--muted);font-size:14px;line-height:1.5}
+  .testimonial .author{font-weight:700;color:#071133;font-size:13px;margin-top:8px}
+  /* stats */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:16px}
+  .stat-card{background:linear-gradient(135deg, rgba(22,163,74,0.08), rgba(34,197,94,0.06));padding:18px;border-radius:10px;text-align:center}
+  .stat-number{font-size:28px;font-weight:800;color:var(--green)}
+  .stat-label{color:var(--muted);font-size:13px;margin-top:6px}
+  /* banner */
+  .banner-seasonal{background:linear-gradient(135deg, var(--green), #1db954);color:#fff;padding:28px;border-radius:12px;margin-top:28px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+  .banner-seasonal h2{margin:0;font-size:24px}
+  .banner-seasonal p{color:rgba(255,255,255,0.9);margin:8px 0 12px 0}
+  .banner-seasonal button{background:#fff;color:var(--green);border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;transition:all 0.3s}
+  .banner-seasonal button:hover{transform:scale(1.05)}
+  /* why section */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+  .why-card{background:#fff;padding:20px;border-radius:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--green)}
+  .why-card strong{color:var(--green);font-size:15px}
+  .why-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.4}
+  </style>
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div class="logo"><img src="assets/logo.svg" alt="GreenBasket logo" style="width:56px;height:56px;border-radius:12px;display:block;" /></div>
+        <div>
+          <div style="font-weight:800">GreenBasket</div>
+          <div style="font-size:12px; color:var(--muted)">Fresh • Local • Organic</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="about.html">About</a>
+        <a class="btn" href="contact.html">Contact</a>
+        <a class="btn cta" href="shop.html">Shop Now</a>
+        <a class="btn ghost" href="cart.html" id="navCart">Cart (<span id="navCartCount">0</span>)</a>
+        
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Farm-fresh vegetables. From the farm, to your table.</h1>
+        <p>GreenBasket brings seasonal vegetables and groceries directly from local farmers—clean, affordable and packed with nutrients.</p>
+        <div class="actions">
+          <button class="btn-primary" onclick="location.href='shop.html'">Shop Vegetables</button>
+          <button class="btn-secondary" onclick="location.href='about.html'">Learn more</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="assets/hero-veg.svg" alt="hero veg" style="width:100%; height:auto; border-radius:12px;">
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features section">
+      <div class="feature reveal"><strong>Local Farmers</strong><p style="color:var(--muted); margin-top:8px">We partner with small growers to deliver fresh produce.</p></div>
+      <div class="feature reveal"><strong>Fast Delivery</strong><p style="color:var(--muted); margin-top:8px">Same-day delivery in select areas.</p></div>
+      <div class="feature reveal"><strong>Eco Packaging</strong><p style="color:var(--muted); margin-top:8px">Biodegradable & minimal packaging.</p></div>
+      <div class="feature reveal"><strong>Quality First</strong><p style="color:var(--muted); margin-top:8px">Hand-checked produce for freshness.</p></div>
+    </section>
+
+    <!-- PRODUCT HIGHLIGHTS -->
+    <section class="section">
+      <h2>Fresh picks today</h2>
+      <div class="grid" id="homeGrid"></div>
+      <div style="text-align:center;margin-top:24px">
+        <button class="btn-primary" onclick="location.href='shop.html'" style="padding:12px 28px;font-size:15px;cursor:pointer">Shop More Items →</button>
+      </div>
+    </section>
+
+    <!-- LATEST BLOG / CTA -->
+    <section class="section" style="display:flex; gap:16px; margin-bottom:30px; flex-wrap:wrap">
+      <div style="flex:1; min-width:280px; background:#fff; padding:16px; border-radius:12px; box-shadow:var(--shadow)">
+        <h3>5 Easy Salad Recipes</h3>
+        <p style="color:var(--muted); margin-bottom:10px">Quick salads using seasonal veggies — perfect for a healthy weeknight. Click a recipe to expand.</p>
+
+        <div class="recipes" style="display:flex;flex-direction:column;gap:8px">
+          <details>
+            <summary style="font-weight:700;cursor:pointer">1. Spinach & Feta Salad</summary>
+            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+              <strong>Ingredients:</strong>
+              <ul style="margin:6px 0 8px 18px">
+                <li>2 cups fresh spinach</li>
+                <li>50g feta, crumbled</li>
+                <li>Cherry tomatoes, halved</li>
+                <li>1 tbsp olive oil, 1 tsp lemon juice</li>
+                <li>Salt & pepper to taste</li>
+              </ul>
+              <strong>Steps:</strong>
+              <ol style="margin:6px 0 0 18px">
+                <li>Toss spinach, tomatoes and feta.</li>
+                <li>Whisk oil, lemon, salt & pepper; drizzle and serve.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700;cursor:pointer">2. Tomato-Cucumber Salad</summary>
+            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+              <strong>Ingredients:</strong>
+              <ul style="margin:6px 0 8px 18px">
+                <li>2 medium tomatoes, chopped</li>
+                <li>1 cucumber, diced</li>
+                <li>1 small red onion, thinly sliced</li>
+                <li>2 tbsp olive oil, 1 tbsp white vinegar</li>
+                <li>Fresh basil or coriander, salt & pepper</li>
+              </ul>
+              <strong>Steps:</strong>
+              <ol style="margin:6px 0 0 18px">
+                <li>Combine vegetables in a bowl.</li>
+                <li>Toss with oil, vinegar and herbs. Chill briefly and serve.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700;cursor:pointer">3. Carrot & Coriander Salad</summary>
+            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+              <strong>Ingredients:</strong>
+              <ul style="margin:6px 0 8px 18px">
+                <li>2 cups grated carrots</li>
+                <li>Handful fresh coriander, chopped</li>
+                <li>1 green chilli, finely chopped (optional)</li>
+                <li>1 tbsp lemon juice, 1 tsp honey</li>
+              </ul>
+              <strong>Steps:</strong>
+              <ol style="margin:6px 0 0 18px">
+                <li>Mix carrots, coriander and chilli.</li>
+                <li>Blend lemon juice with honey, toss and serve.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700;cursor:pointer">4. Warm Potato & Herb Salad</summary>
+            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+              <strong>Ingredients:</strong>
+              <ul style="margin:6px 0 8px 18px">
+                <li>3 medium potatoes, boiled & cubed</li>
+                <li>2 tbsp chopped parsley or coriander</li>
+                <li>1 tsp mustard, 2 tbsp olive oil</li>
+                <li>Salt, pepper and a splash of vinegar</li>
+              </ul>
+              <strong>Steps:</strong>
+              <ol style="margin:6px 0 0 18px">
+                <li>Toss warm potatoes with dressing and herbs.</li>
+                <li>Serve warm or at room temperature.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary style="font-weight:700;cursor:pointer">5. Mixed Greens with Lemon-Tahini Dressing</summary>
+            <div style="margin-top:8px;color:var(--muted);font-size:14px">
+              <strong>Ingredients:</strong>
+              <ul style="margin:6px 0 8px 18px">
+                <li>Mixed salad greens</li>
+                <li>1 tbsp tahini, 1 tbsp lemon juice</li>
+                <li>1 tsp honey, 1 tbsp water to thin</li>
+                <li>Salt, pepper and toasted seeds (optional)</li>
+              </ul>
+              <strong>Steps:</strong>
+              <ol style="margin:6px 0 0 18px">
+                <li>Whisk tahini, lemon, honey and water until smooth.</li>
+                <li>Toss with greens and sprinkle seeds before serving.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div style="flex:1; min-width:280px; background:#fff; padding:16px; border-radius:12px; box-shadow:var(--shadow)">
+        <h3>Meet our Farmers</h3>
+        <p style="color:var(--muted)">Stories of growers who supply GreenBasket.</p>
+        <div class="farmers-grid">
+          <div class="farmer">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:700">SK</div>
+            <div class="name">Sattik Kunkri</div>
+            <div class="farm">Head and Founder</div>
+            <p style="font-size:12px;color:var(--muted);margin:0">10+ years Experience</p>
+          </div>
+          <div class="farmer">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1db954,#22c55e);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:700">AT</div>
+            <div class="name">Ayan Thakur</div>
+            <div class="farm">Operator</div>
+            <p style="font-size:12px;color:var(--muted);margin:0">5+ years Experience</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section">
+      <h2>Why Choose GreenBasket?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <strong>✅ 100% Organic</strong>
+          <p>No chemicals, no pesticides. Just pure, natural vegetables straight from the farm.</p>
+        </div>
+        <div class="why-card">
+          <strong>🚚 Next-Day Delivery</strong>
+          <p>Order today, receive tomorrow morning. Fresh when it arrives at your doorstep.</p>
+        </div>
+        <div class="why-card">
+          <strong>💰 Fair Pricing</strong>
+          <p>Direct from farmers means no middlemen. You get best quality at best prices.</p>
+        </div>
+        <div class="why-card">
+          <strong>♻️ Eco-Friendly</strong>
+          <p>100% biodegradable packaging. We care for Earth as much as we care for your health.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS/TRUST -->
+    <section class="section">
+      <h2>By The Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Partner Farmers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">Customer Rating</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5M+</div>
+          <div class="stat-label">Kg Delivered</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <h2>What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="text">"Best place to buy fresh vegetables! They arrive so fresh and taste amazing. Customer service is excellent too!"</div>
+          <div class="author">— Priya Sharma, Delhi</div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="text">"I've been ordering from GreenBasket for 6 months now. The quality is consistent and prices are fair. Highly recommend!"</div>
+          <div class="author">— Amit Patel, Mumbai</div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="text">"Supporting local farmers through GreenBasket is the best decision. Organic, fresh, and affordable. Love it!"</div>
+          <div class="author">— Neha Gupta, Bangalore</div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="text">"Finally a reliable source for organic vegetables. The delivery is prompt and packaging is eco-friendly. Perfect!"</div>
+          <div class="author">— Raj Singh, Pune</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEASONAL BANNER -->
+    <div class="banner-seasonal">
+      <div>
+        <h2>🌽 Seasonal Specials Now Available!</h2>
+        <p>Limited time offers on fresh monsoon produce. Order now and get 15% off on your first order!</p>
+        <button onclick="location.href='shop.html'">Shop Seasonal Deals</button>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+      <h2>How GreenBasket Works</h2>
+      <div class="why-grid" style="margin-top:20px">
+        <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:var(--shadow);text-align:center">
+          <div style="font-size:32px;margin-bottom:10px">1️⃣</div>
+          <strong style="color:var(--green)">Browse & Select</strong>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Pick your favorite fresh vegetables from our shop</p>
+        </div>
+        <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:var(--shadow);text-align:center">
+          <div style="font-size:32px;margin-bottom:10px">2️⃣</div>
+          <strong style="color:var(--green)">Add to Cart</strong>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Customize quantities and proceed to checkout</p>
+        </div>
+        <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:var(--shadow);text-align:center">
+          <div style="font-size:32px;margin-bottom:10px">3️⃣</div>
+          <strong style="color:var(--green)">Quick Delivery</strong>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Fresh produce at your door in 24 hours</p>
+        </div>
+        <div style="background:#fff;padding:20px;border-radius:10px;box-shadow:var(--shadow);text-align:center">
+          <div style="font-size:32px;margin-bottom:10px">4️⃣</div>
+          <strong style="color:var(--green)">Enjoy Fresh</strong>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Cook, eat and enjoy nutritious meals daily</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section style="background:linear-gradient(135deg, rgba(22,163,74,0.06), rgba(34,197,94,0.04));padding:32px;border-radius:12px;margin-top:28px;text-align:center">
+      <h2 style="color:var(--green);margin:0 0 12px 0">Ready to Eat Fresh & Support Local Farmers?</h2>
+      <p style="color:var(--muted);max-width:600px;margin:0 auto 16px">Start your journey to healthier eating today. Our first-time customers get special discounts!</p>
+      <button class="btn-primary" onclick="location.href='shop.html'" style="padding:14px 28px;font-size:16px;cursor:pointer">Start Shopping Now</button>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo">GB</div>
+            <div><strong>GreenBasket</strong><div style="color:var(--muted);font-size:13px">Fresh • Local • Organic</div></div>
+          </div>
+          <p class="desc">Delivering fresh vegetables since 2021. Hand-picked daily from local farms and delivered to your doorstep.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:hello@greenbasket.example">hello@greenbasket.example</a></p>
+          <p>Phone: +91 98765 43210</p>
+          <p style="color:var(--muted);font-size:13px">Address: Sector 12, Green Valley, India</p>
+        </div>
+
+        <div class="footer-news">
+          <h4>Newsletter</h4>
+          <p class="muted">Get seasonal updates & offers</p>
+          <form onsubmit="event.preventDefault(); showToast('Subscribed to newsletter');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="social">
+            <a href="#" aria-label="Twitter">Twitter</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="Facebook">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2025 GreenBasket — All rights reserved. <a href="privacy.html">Privacy</a></small>
+        <small style="color:var(--muted)">Made with care • Local produce</small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- floating cart -->
+  <div class="cart-floating">
+    <div class="cart-bubble">Items: <span id="floatCount">0</span></div>
+    <button class="cart-btn" onclick="location.href='cart.html'">View Cart</button>
+  </div>
+
+  <script>
+    // -------------------------
+    // Shared data & helpers
+    // -------------------------
+    const PRODUCTS = [
+      {id:1,name:'Fresh Spinach',price:32,unit:'250g',img:'images/spinach.jpeg',tag:'Leafy',desc:'Freshly harvested spinach.'},
+      {id:2,name:'Tomato - Local',price:28,unit:'1kg',img:'images/tomato.jpeg',tag:'Popular',desc:'Juicy red tomatoes.'},
+      {id:3,name:'Potato',price:20,unit:'1kg',img:'images/pototo.jpeg',tag:'Staple',desc:'Earthy potatoes perfect for every dish.'},
+      {id:4,name:'Carrot',price:40,unit:'500g',img:'images/carrot.jpeg',tag:'Root',desc:'Crisp sweet carrots.'},
+      {id:5,name:'Green Chillies',price:50,unit:'250g',img:'images/chillies.jpeg',tag:'Spicy',desc:'Fiery fresh chillies.'},
+      {id:6,name:'Coriander Leaves',price:15,unit:'100g',img:'images/corianderleaves.jpeg',tag:'Leafy',desc:'Fragrant coriander leaves.'},
+      ];
+    const LS_CART = 'gb_cart_v1';
+
+    function getCart(){ try { return JSON.parse(localStorage.getItem(LS_CART) || '[]'); } catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem(LS_CART, JSON.stringify(c)); renderCounts(); }
+    function addToCart(id, qty=1){
+      const prod = PRODUCTS.find(p=>p.id===id); if(!prod) return;
+      const cart = getCart(); const found = cart.find(x=>x.id===id);
+      if(found) found.qty += qty; else cart.push({...prod, qty});
+      saveCart(cart); showToast(prod.name + ' added to cart');
+    }
+    function renderCounts(){ const cart = getCart(); const cnt = cart.reduce((s,i)=>s+i.qty,0); document.getElementById('floatCount').textContent = cnt; document.getElementById('navCartCount') && (document.getElementById('navCartCount').textContent = cnt); }
+    function showToast(msg, time=1400){ const t = document.createElement('div'); t.textContent = msg; t.style.position='fixed'; t.style.left='50%'; t.style.transform='translateX(-50%)'; t.style.bottom='28px'; t.style.background='rgba(2,6,23,0.9)'; t.style.color='#fff'; t.style.padding='8px 12px'; t.style.borderRadius='8px'; t.style.zIndex=9999; document.body.appendChild(t); setTimeout(()=>{ t.style.transition='opacity .3s'; t.style.opacity=0; setTimeout(()=>t.remove(),300); }, time); }
+
+    // render products on homepage (few items)
+    function renderHomeProducts(){
+      const grid = document.getElementById('homeGrid');
+      grid.innerHTML = '';
+      PRODUCTS.slice(0,6).forEach(p=>{
+        const c = document.createElement('div'); c.className='card';
+        c.innerHTML = `<img src="${p.img}" alt="${p.name}" /><div class="meta"><h3>${p.name}</h3><div><div class="price">₹${p.price}</div><small style="color:var(--muted)">${p.unit}</small></div></div><div style="color:var(--muted);font-size:13px">${p.desc}</div><div class="actions"><button class="outline" onclick="location.href='shop.html'">View</button><button class="add" onclick="addToCart(${p.id})">Add</button></div>`;
+        grid.appendChild(c);
+      });
+    }
+
+    // reveal on scroll
+    function setupReveal(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+        }, {threshold:0.12});
+      });
+      document.querySelectorAll('.card').forEach(el=>obs.observe(el));
+      document.querySelectorAll('.reveal').forEach((el, i)=>{
+        setTimeout(()=>el.classList.add('show'), 90*i);
+      });
+    }
+
+    // init
+    window.addEventListener('load', ()=>{
+      renderHomeProducts();
+      renderCounts();
+      setupReveal();
+    });
+
+    // make addToCart global
+    window.addToCart = addToCart;
+  </script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart — GreenBasket</title>
+  <style>
+    :root{--green:#16a34a;--muted:#6b7280;--bg:#f7faf7;--card:#ffffff;--shadow:0 8px 28px rgba(2,6,23,0.06)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0;background:var(--bg);color:#071133}
+    .wrap{max-width:1000px;margin:28px auto;padding:0 18px}
+    /* header (match index.html) */
+    header.site{display:flex;align-items:center;gap:18px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85));box-shadow:var(--shadow);position:sticky;top:12px;z-index:60}
+    .logo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1db954);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a.btn{padding:8px 12px;border-radius:8px;border:none;background:transparent;color:var(--green);text-decoration:none}
+    nav a.ghost{background:transparent;border:none;color:var(--green);text-decoration:none}
+    nav a.cta{background:var(--green);color:#fff;text-decoration:none}
+
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow); margin-top:18px}
+    .cart-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #f3f4f6}
+    img.prod{width:96px;height:96px;object-fit:cover;border-radius:8px}
+    .qty-controls{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--green);color:#fff;border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
+    .outline{background:transparent;border:1px solid #e6e7eb;padding:8px;border-radius:8px;cursor:pointer}
+
+    /* Checkout modal */
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;z-index:9999}
+    .modal.show{display:flex}
+    .modal-card{background:#fff;padding:20px;border-radius:12px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(2,6,23,0.2)}
+    .modal-card h3{margin:0 0 10px 0;color:var(--green)}
+    .modal-row{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    .modal-row input, .modal-row textarea, .modal-row select{padding:10px;border:1px solid #e6e7eb;border-radius:8px}
+    .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .hidden{display:none}
+  </style>
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div class="logo"><img src="assets/logo.svg" alt="GreenBasket logo" style="width:56px;height:56px;border-radius:12px;display:block;" /></div>
+        <div>
+          <div style="font-weight:800">GreenBasket</div>
+          <div style="font-size:12px; color:var(--muted)">Fresh • Local • Organic</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="about.html">About</a>
+        <a class="btn" href="contact.html">Contact</a>
+        <a class="btn cta" href="shop.html">Shop Now</a>
+        <a class="btn ghost" href="cart.html" id="navCart">Cart (<span id="navCartCount">0</span>)</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <div class="card">
+        <h1>Your Cart</h1>
+        <div id="cartList"></div>
+        <div id="cartEmpty" style="color:var(--muted); margin-top:12px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+          <div><strong>Total:</strong> <span id="cartTotal">₹0</span></div>
+          <div>
+            <button onclick="location.href='shop.html'" class="outline">Continue shopping</button>
+            <button onclick="openCheckout()" class="btn">Place order</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div id="checkoutStep1">
+          <h3>Delivery address</h3>
+          <div class="modal-row">
+            <input id="addrName" placeholder="Full name" required />
+            <textarea id="addrLine" placeholder="Address line, street and number" rows="3"></textarea>
+            <input id="addrCity" placeholder="City" />
+            <input id="addrState" placeholder="State" />
+            <input id="addrPin" placeholder="PIN / ZIP code" />
+            <input id="addrPhone" placeholder="Phone number" />
+          </div>
+          <div class="modal-actions">
+            <button class="outline" onclick="closeCheckout()">Cancel</button>
+            <button class="btn" onclick="submitAddress()">Continue to payment</button>
+          </div>
+        </div>
+
+        <div id="checkoutStep2" class="hidden">
+          <h3>Payment method</h3>
+          <div class="modal-row">
+            <label><input type="radio" name="pay" value="upi" checked /> UPI</label>
+            <label><input type="radio" name="pay" value="card" /> Credit / Debit Card</label>
+            <label><input type="radio" name="pay" value="cod" /> Cash on delivery</label>
+          </div>
+          <div id="payDetails" class="modal-row">
+            <!-- dynamic fields populated by JS -->
+          </div>
+          <div class="modal-actions">
+            <button class="outline" onclick="toAddress()">Back</button>
+            <button class="btn" onclick="submitPayment()">Confirm & Pay</button>
+          </div>
+        </div>
+
+        <div id="checkoutThanks" class="hidden">
+          <h3>Thank you!</h3>
+          <p>Your order has been placed. We will send confirmation shortly.</p>
+          <div class="modal-actions">
+            <button class="btn" onclick="closeCheckout(true)">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo">GB</div>
+            <div><strong>GreenBasket</strong><div style="color:var(--muted);font-size:13px">Fresh • Local • Organic</div></div>
+          </div>
+          <p class="desc">Connecting families with local growers to provide fresh, chemical-free produce.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:support@greenbasket.example">support@greenbasket.example</a></p>
+          <p>Phone: +91 98765 43210</p>
+          <p style="color:var(--muted);font-size:13px">Mon–Sat: 8:00–20:00 IST</p>
+        </div>
+
+        <div class="footer-news">
+          <h4>Newsletter</h4>
+          <p class="muted">Subscribe for updates & offers</p>
+          <form onsubmit="event.preventDefault(); showToast('Subscribed!');">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2025 GreenBasket — All rights reserved.</small>
+        <small style="color:var(--muted)">Making fresh food accessible</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // replicate products used in other pages (cart only needs id/price/name/img)
+    const PRODUCTS = [
+      {id:1,name:'Fresh Spinach',price:32,unit:'250g',img:'https://images.unsplash.com/photo-1542444459-db3b5a34b4a6?auto=format&fit=crop&w=800&q=60'},
+      {id:2,name:'Tomato - Local',price:28,unit:'1kg',img:'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=800&q=60'},
+      {id:3,name:'Potato',price:20,unit:'1kg',img:'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=800&q=60'},
+      {id:4,name:'Carrot',price:40,unit:'500g',img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60'},
+      {id:5,name:'Green Chillies',price:50,unit:'250g',img:'https://images.unsplash.com/photo-1592928309428-6a9f7b5a3b61?auto=format&fit=crop&w=800&q=60'},
+      {id:6,name:'Coriander Leaves',price:15,unit:'100g',img:'https://images.unsplash.com/photo-1543353071-087092ec3939?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    const LS_CART = 'gb_cart_v1';
+    const LS_ORDERS = 'gb_orders_v1';
+    let checkoutAddress = null;
+
+    function getCart(){ try { return JSON.parse(localStorage.getItem(LS_CART) || '[]'); } catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem(LS_CART, JSON.stringify(c)); renderCart(); }
+
+    function renderCart(){
+      const list = document.getElementById('cartList'); list.innerHTML = '';
+      const cart = getCart();
+      if(!cart || cart.length===0){ document.getElementById('cartEmpty').textContent = 'Your cart is empty.'; document.getElementById('cartTotal').textContent = '₹0'; return; }
+      document.getElementById('cartEmpty').textContent = '';
+      let total = 0;
+      cart.forEach(item=>{
+        total += item.price * item.qty;
+        const div = document.createElement('div'); div.className = 'cart-row';
+        div.innerHTML = `<img class="prod" src="${item.img}" alt="${item.name}"/><div style="flex:1"><strong>${item.name}</strong><div style="color:var(--muted);font-size:13px">${item.unit||''}</div></div><div style="text-align:right"><div>₹${item.price}</div><div class="qty-controls" style="margin-top:8px"><button onclick="changeQty(${item.id}, ${item.qty-1})" class="outline">-</button><div style="min-width:30px;text-align:center">${item.qty}</div><button onclick="changeQty(${item.id}, ${item.qty+1})" class="outline">+</button></div><div style="margin-top:8px"><button onclick="removeFromCart(${item.id})" class="outline">Remove</button></div></div>`;
+        list.appendChild(div);
+      });
+      document.getElementById('cartTotal').textContent = '₹' + total;
+    }
+
+    function changeQty(id, qty){
+      const cart = getCart();
+      const idx = cart.findIndex(c=>c.id===id);
+      if(idx===-1) return;
+      cart[idx].qty = Math.max(1, qty);
+      saveCart(cart);
+    }
+    function removeFromCart(id){
+      let cart = getCart();
+      cart = cart.filter(c=>c.id !== id);
+      saveCart(cart);
+    }
+
+    function openCheckout(){
+      const cart = getCart();
+      if(!cart || cart.length===0){ alert('Your cart is empty'); return; }
+      document.getElementById('checkoutModal').classList.add('show');
+    }
+
+    function closeCheckout(redirect = false){
+      document.getElementById('checkoutModal').classList.remove('show');
+      document.getElementById('checkoutStep1').classList.remove('hidden');
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutThanks').classList.add('hidden');
+      document.getElementById('addrName').value = '';
+      document.getElementById('addrLine').value = '';
+      document.getElementById('addrCity').value = '';
+      document.getElementById('addrState').value = '';
+      document.getElementById('addrPin').value = '';
+      document.getElementById('addrPhone').value = '';
+      if(redirect) setTimeout(() => location.href = 'index.html', 400);
+    }
+
+    function submitAddress(){
+      const name = document.getElementById('addrName').value.trim();
+      const line = document.getElementById('addrLine').value.trim();
+      const city = document.getElementById('addrCity').value.trim();
+      const state = document.getElementById('addrState').value.trim();
+      const pin = document.getElementById('addrPin').value.trim();
+      const phone = document.getElementById('addrPhone').value.trim();
+      
+      if(!name || !line || !city || !state || !pin || !phone){
+        alert('Please fill all address fields');
+        return;
+      }
+      
+      const phoneRegex = /^[0-9]{10}$/;
+      if(!phoneRegex.test(phone)){
+        alert('Please enter a valid 10-digit phone number');
+        return;
+      }
+      
+      checkoutAddress = { name, line, city, state, pin, phone };
+      document.getElementById('checkoutStep1').classList.add('hidden');
+      document.getElementById('checkoutStep2').classList.remove('hidden');
+      renderPaymentFields();
+    }
+
+    function toAddress(){
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutStep1').classList.remove('hidden');
+    }
+
+    function renderPaymentFields(){
+      const payMeth = document.querySelector('input[name="pay"]:checked').value;
+      let html = '';
+      if(payMeth === 'upi'){
+        html = '<input type="text" placeholder="UPI ID (e.g. yourname@upi)" id="upiId" required />';
+      } else if(payMeth === 'card'){
+        html = '<input type="text" placeholder="Card number (16 digits)" id="cardNum" required /><input type="text" placeholder="MM/YY" id="cardExp" required /><input type="text" placeholder="CVV" id="cardCvv" required />';
+      }
+      document.getElementById('payDetails').innerHTML = html;
+    }
+
+    function submitPayment(){
+      const payMeth = document.querySelector('input[name="pay"]:checked').value;
+      
+      if(payMeth === 'upi'){
+        const upiId = document.getElementById('upiId').value.trim();
+        if(!upiId){ alert('Please enter UPI ID'); return; }
+      }
+      
+      if(payMeth === 'card'){
+        const cardNum = document.getElementById('cardNum').value.trim();
+        const cardExp = document.getElementById('cardExp').value.trim();
+        const cardCvv = document.getElementById('cardCvv').value.trim();
+        if(!cardNum || !cardExp || !cardCvv){ alert('Please enter all card details'); return; }
+        if(!/^\d{16}$/.test(cardNum.replace(/\s/g,''))){ alert('Card number must be 16 digits'); return; }
+      }
+      
+      const cart = getCart();
+      const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      const paymentDetails = payMeth === 'cod' ? {} : (payMeth === 'upi' ? {upi: document.getElementById('upiId').value} : {card: document.getElementById('cardNum').value.slice(-4)});
+      
+      const order = {
+        id: 'OR' + Date.now(),
+        items: cart,
+        total: total,
+        address: checkoutAddress,
+        payment: { method: payMeth, details: paymentDetails },
+        date: new Date().toISOString()
+      };
+      
+      const orders = JSON.parse(localStorage.getItem(LS_ORDERS) || '[]');
+      orders.push(order);
+      localStorage.setItem(LS_ORDERS, JSON.stringify(orders));
+      localStorage.removeItem(LS_CART);
+      
+      document.getElementById('checkoutStep2').classList.add('hidden');
+      document.getElementById('checkoutThanks').classList.remove('hidden');
+    }
+
+    function renderNavCount(){
+      try {
+        const cart = getCart();
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('navCartCount').textContent = count || '0';
+      } catch(e) {}
+    }
+
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.position = 'fixed';
+      t.style.bottom = '28px';
+      t.style.left = '50%';
+      t.style.transform = 'translateX(-50%)';
+      t.style.background = 'rgba(22,163,74,0.9)';
+      t.style.color = '#fff';
+      t.style.padding = '10px 14px';
+      t.style.borderRadius = '8px';
+      t.style.zIndex = '9999';
+      t.style.fontWeight = '600';
+      document.body.appendChild(t);
+      setTimeout(() => {
+        t.style.transition = 'opacity 0.3s';
+        t.style.opacity = '0';
+        setTimeout(() => t.remove(), 300);
+      }, 1400);
+    }
+
+    window.addEventListener('load', function(){
+      renderCart();
+      renderNavCount();
+      document.querySelectorAll('input[name="pay"]').forEach(radio => {
+        radio.addEventListener('change', renderPaymentFields);
+      });
+    });
+  </script>
+</body>
+</html>
